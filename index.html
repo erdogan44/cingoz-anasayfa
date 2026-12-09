@@ -764,36 +764,7 @@ b) 5 puan Tam doğru.</td>
             </div>
         </section>
 
-        <!-- CTA PRICING BANNER -->
-        <section class="py-20 relative overflow-hidden">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="glass-panel rounded-3xl p-8 sm:p-12 text-center border border-skybrand-500/40 relative glow-effect overflow-hidden">
-                    <div class="absolute -bottom-16 -left-16 w-64 h-64 bg-amberbrand/20 blur-3xl rounded-full pointer-events-none"></div>
 
-                    <span class="text-3xl filter drop-shadow mb-3 inline-block">🧿</span>
-                    <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight mb-4">
-                        Sınav Okuma Çilesine Bugün Son Verin!
-                    </h2>
-                    <p class="text-slate-300 max-w-xl mx-auto text-base mb-8">
-                        20 ücretsiz deneme krediniz tanımlandı. Hemen sınav kağıtlarınızı yükleyin ve farkı ilk dakikada görün.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <a href="https://cingoz.streamlit.app/" target="_blank" rel="noopener noreferrer" 
-                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-skybrand-500 via-skybrand-600 to-blue-600 hover:from-skybrand-400 hover:to-blue-500 text-white font-extrabold text-lg px-9 py-4 rounded-xl shadow-xl transition-all transform hover:scale-105">
-                            <i class="fa-solid fa-rocket"></i>
-                            <span>Ücretsiz Dene (20 Kredi)</span>
-                        </a>
-                        <a href="https://cingoz.streamlit.app/" target="_blank" rel="noopener noreferrer" 
-                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-base px-7 py-4 rounded-xl border border-slate-700 transition-colors">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            <span>Uygulamaya Git</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
 
     <!-- FOOTER -->
     <footer class="bg-navy-950 border-t border-slate-800/80 py-12 text-slate-400 text-sm">
@@ -826,32 +797,6 @@ b) 5 puan Tam doğru.</td>
         </div>
     </footer>
 
-    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
-    <script>
-        // Time Calculator Logic
-        function updateTimeCalculator() {
-            const sube = parseInt(document.getElementById('sube-count').value);
-            const student = parseInt(document.getElementById('student-count').value);
-
-            document.getElementById('sube-val').innerText = sube + ' Şube';
-            document.getElementById('student-val').innerText = student + ' Öğrenci';
-
-            const totalPapers = sube * student;
-            document.getElementById('total-papers').innerText = totalPapers + ' Kağıt';
-
-            // Manual grading time calculation: avg 4 mins per sheet + exhaustion coefficient
-            const manualMinutes = totalPapers * 4;
-            const manualHours = (manualMinutes / 60).toFixed(1);
-            document.getElementById('manual-time').innerText = manualHours + ' Saat';
-
-            // Cingöz AI 10x parallel time: avg 3 secs per sheet + 1 min overhead
-            const cingozMinutes = Math.ceil((totalPapers / 10 * 3) / 60) + 2;
-            document.getElementById('cingoz-time').innerText = cingozMinutes + ' Dakika';
-
-            // Saved Time
-            const savedHours = (manualHours - (cingozMinutes / 60)).toFixed(1);
-            document.getElementById('saved-time').innerText = '~' + savedHours + ' Saat Kazan';
-        }
 
         // Switch Excel Tab View
         function switchExcelTab(tabName) {

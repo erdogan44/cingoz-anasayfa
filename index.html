@@ -1,703 +1,391 @@
 <!DOCTYPE html>
 <html lang="tr" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cingöz | Yazılı Sınav Okuma ve Analiz Sistemi</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        surface: {
-                            950: '#070d17',
-                            900: '#0d1524',
-                            850: '#131d31',
-                            800: '#19263e',
-                        },
-                        accent: {
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #070d17; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cingöz | Yazılı Sınav Okuma ve Analiz Sistemi</title>
+  <meta name="description" content="Cingöz, yazılı sınav kağıtlarını yapay zekâ desteğiyle hızlı ve eşzamanlı okur; kırmızı kalemle puanlar ve e-Okul uyumlu Excel raporu üretir." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #020817;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      backdrop-filter: blur(10px);
+    }
+  </style>
 </head>
-<body class="bg-surface-950 text-slate-200 font-sans antialiased selection:bg-accent-600 selection:text-white">
+<body class="antialiased selection:bg-sky-500 selection:text-white text-sm">
 
-    <!-- ÜST MENÜ -->
-    <header class="sticky top-0 z-40 bg-surface-950/90 backdrop-blur border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="#" class="flex items-center gap-2.5">
-                <span class="text-xl leading-none" aria-hidden="true">🧿</span>
-                <span class="text-lg font-bold tracking-tight text-white">Cingöz</span>
-                <span class="hidden sm:inline-block text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/80">Sınav Okuma Asistanı</span>
+  <!-- Üst Menü (Navbar) -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#020817]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xs font-bold">
+          ◉
+        </span>
+        <div class="flex items-center gap-2">
+          <span class="text-base font-bold tracking-tight text-white">Cingöz</span>
+          <span class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-slate-700/70">
+            Sınav Okuma Asistanı
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#ozellikler" class="hover:text-sky-400 transition">Özellikler</a>
+        <a href="#ornek-kagit" class="hover:text-sky-400 transition">Örnek Kağıt</a>
+        <a href="#excel-raporu" class="hover:text-sky-400 transition">Excel Raporu</a>
+        <a href="#kullanim" class="hover:text-sky-400 transition">Kullanım</a>
+        <a href="#sss" class="hover:text-sky-400 transition">SSS</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-sky-300">
+          🪙 Kayıt Olana 20 Ücretsiz Kredi
+        </span>
+        <a href="https://cingoz.streamlit.app" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition shadow-sm shadow-sky-950">
+          Uygulamaya Git
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Giriş (Hero) Alanı -->
+  <section class="relative overflow-hidden border-b border-slate-800/70">
+    <!-- Arka Plan Görseli -->
+    <div class="absolute inset-0 z-0">
+      <img src="hero_bg.jpg" alt="Cingöz Yazılı Sınav Okuma Görseli"
+           class="w-full h-full object-cover object-[center_22%] opacity-85" />
+      <!-- Merkez okunabilirlik geçişi -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#020817]/75 via-[#020817]/65 to-[#020817]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(2,8,23,0.88)_0%,rgba(2,8,23,0.35)_68%,rgba(2,8,23,0.75)_100%)]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20 text-center">
+      <p class="text-[11px] font-semibold tracking-widest uppercase text-sky-400 mb-2.5">
+        Öğretmenler İçin Sınav Değerlendirme ve Raporlama
+      </p>
+
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-snug max-w-2xl mx-auto">
+        Yazılı Sınavları Okuma ve e-Okul Raporlama Sürecini Hızlandırın
+      </h1>
+
+      <p class="mt-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto">
+        Cingöz, sınav kağıtlarını yapay zekâ desteğiyle eşzamanlı olarak hızlıca okur; kağıt üzerine kırmızı kalemle soru puanlarını ve değerlendirme notlarını işler; <code class="text-sky-300 bg-slate-900/80 px-1.5 py-0.5 rounded text-xs">Puan_Listesi (e-okul)</code> ve <code class="text-sky-300 bg-slate-900/80 px-1.5 py-0.5 rounded text-xs">Analitik_Rapor</code> sayfalarını içeren Excel çıktısı üretir.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href="https://cingoz.streamlit.app" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition shadow-md shadow-sky-950/60">
+          Kayıt Olana Ücretsiz 20 Kredi ile Dene →
+        </a>
+        <a href="#ornek-kagit"
+           class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg bg-slate-900/85 hover:bg-slate-800 text-slate-200 border border-slate-700 transition">
+          Örnek Kağıdı İncele
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Özellikler Bölümü -->
+  <section id="ozellikler" class="py-12 sm:py-16 border-b border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Öne Çıkan Özellikler</span>
+        <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Sınav Okuma İş Yükünü Azaltan Akıllı Araçlar</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">Cevap anahtarından e-Okul puan listesine kadar tüm süreci tek ekranda tamamlayın.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="glass-card rounded-xl p-5">
+          <div class="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400 text-sm mb-3">⚡</div>
+          <h3 class="text-sm font-semibold text-white">Eşzamanlı Hızlı Okuma</h3>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
+            Sınıfınızdaki onlarca sınav kağıdını toplu yükleyin; yapay zekâ motoru kağıtları eşzamanlı işleyerek dakikalar içinde sonuçlandırsın.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <div class="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-400/20 flex items-center justify-center text-rose-400 text-sm mb-3">✍️</div>
+          <h3 class="text-sm font-semibold text-white">Kırmızı Kalemle Kağıt İşaretleme</h3>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
+            Her sorunun üzerine alınan puanı ve kısa değerlendirme açıklamasını kırmızı kalem formatında doğrudan kağıt görseline işler.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400 text-sm mb-3">📊</div>
+          <h3 class="text-sm font-semibold text-white">e-Okul Uyumlu Excel Çıktısı</h3>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
+            Öğrenci numarası, ad-soyad ve soru bazlı puanların yer aldığı <code class="text-slate-300">Puan_Listesi (e-okul)</code> sekmesiyle veri girişini hızlandırır.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-400 text-sm mb-3">📈</div>
+          <h3 class="text-sm font-semibold text-white">Soru ve Konu Analitik Raporu</h3>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
+            <code class="text-slate-300">Analitik_Rapor</code> sayfasıyla sınıf ortalamasını, en çok hata yapılan soruları ve başarı yüzdelerini otomatik hesaplar.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-400/20 flex items-center justify-center text-indigo-400 text-sm mb-3">🧾</div>
+          <h3 class="text-sm font-semibold text-white">Esnek Cevap Anahtarı Tanıma</h3>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
+            El yazısı veya bilgisayar çıktısı cevap anahtarınızı yükleyin; sistem soru numaralarını ve puan baremlerini otomatik ayrıştırsın.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center text-cyan-400 text-sm mb-3">🗂️</div>
+          <h3 class="text-sm font-semibold text-white">Arşiv ve PDF Çıktı Desteği</h3>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
+            İşaretlenmiş tüm sınav kağıtlarını tek bir PDF dosyasında veya ZIP arşivi olarak indirip zümre/idare dosyasına hazır hale getirin.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Örnek İşaretlenmiş Kağıt Bölümü -->
+  <section id="ornek-kagit" class="py-12 sm:py-16 border-b border-slate-800/70 bg-slate-950/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Gerçek Sınav Çıktısı</span>
+          <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Adım Adım Çözüm Kontrolü ve Kırmızı Kalem Notları</h2>
+          <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Cingöz yalnızca sonuca bakmaz; öğrencinin ara işlemlerini inceler, kısmi puan verir ve neden puan kırıldığını kutucuk içinde açıklar.
+          </p>
+          <ul class="mt-4 space-y-2.5 text-xs text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-sky-400 font-bold">✓</span>
+              <span>Her sorunun sol ve sağ bölümüne şık bazlı puan dağıtımı işlenir.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-sky-400 font-bold">✓</span>
+              <span>Tam doğru cevaplarda <em>"Tam doğru"</em>, hatalı adımlarda ise kısa gerekçe yazılır.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-sky-400 font-bold">✓</span>
+              <span>Veli ve öğrenci itirazlarında şeffaf, denetlenebilir kayıt sunar.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="glass-card rounded-xl p-3 sm:p-4">
+            <img src="isaretli_sinav_ornegi.jpg" alt="Cingöz tarafından kırmızı kalemle işaretlenmiş örnek yazılı sınav kağıdı"
+                 class="w-full max-h-[540px] object-contain rounded-lg border border-slate-800 bg-slate-900" />
+            <p class="mt-2.5 text-[11px] text-slate-400 text-center">
+              10. Sınıf Matematik yazılı kağıdı üzerinde Cingöz tarafından otomatik oluşturulan soru kutuları ve puan açıklamaları.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Excel Raporu Bölümü -->
+  <section id="excel-raporu" class="py-12 sm:py-16 border-b border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Otomatik Excel Çıktısı</span>
+        <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">İki Sekmeli Hazır Rapor Dosyası</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">Okuma bittiği anda e-Okul girişine ve zümre analizine uygun Excel dosyanız indirilebilir.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass-card rounded-xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded">
+              1. Sekme: Puan_Listesi (e-okul)
+            </span>
+            <span class="text-[11px] text-slate-400">Sıralı Liste</span>
+          </div>
+          <div class="overflow-x-auto rounded-lg border border-slate-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 px-3">Okul No</th>
+                  <th class="py-2 px-3">Ad Soyad</th>
+                  <th class="py-2 px-3">S1</th>
+                  <th class="py-2 px-3">S2</th>
+                  <th class="py-2 px-3">S3</th>
+                  <th class="py-2 px-3 text-sky-400">Toplam</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80 text-slate-300 bg-slate-950/60">
+                <tr>
+                  <td class="py-2 px-3">77</td>
+                  <td class="py-2 px-3">Eren Giden</td>
+                  <td class="py-2 px-3">20</td>
+                  <td class="py-2 px-3">20</td>
+                  <td class="py-2 px-3">22</td>
+                  <td class="py-2 px-3 font-semibold text-white">62</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3">128</td>
+                  <td class="py-2 px-3">İrem Kara</td>
+                  <td class="py-2 px-3">15</td>
+                  <td class="py-2 px-3">18</td>
+                  <td class="py-2 px-3">20</td>
+                  <td class="py-2 px-3 font-semibold text-white">53</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3">370</td>
+                  <td class="py-2 px-3">Emre Güneş</td>
+                  <td class="py-2 px-3">20</td>
+                  <td class="py-2 px-3">20</td>
+                  <td class="py-2 px-3">37</td>
+                  <td class="py-2 px-3 font-semibold text-white">77</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded">
+                2. Sekme: Analitik_Rapor
+              </span>
+              <span class="text-[11px] text-slate-400">Soru & Kazanım Analizi</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Her sorunun sınıf bazındaki ortalama puanını, başarı yüzdesini, en yüksek ve en düşük notları otomatik tablo halinde sunar.
+            </p>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-400">
+              <li>• Soru bazlı başarı oranı (%) hesaplaması</li>
+              <li>• Sınıf genel ortalaması ve dağılım özeti</li>
+              <li>• Telafi eğitimi gerektiren konuların hızlı tespiti</li>
+            </ul>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">Gerçek örnek çıktı dosyasını inceleyin:</span>
+            <a href="10G_sinav_sonuclari_ornek.xlsx" download
+               class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white transition">
+              Örnek Excel İndir (.xlsx)
             </a>
-
-            <nav class="hidden md:flex items-center gap-6 text-sm text-slate-400">
-                <a href="#features" class="hover:text-white transition-colors">Özellikler</a>
-                <a href="#demo-preview" class="hover:text-white transition-colors">Örnek Kağıt</a>
-                <a href="#excel-demo" class="hover:text-white transition-colors">Excel Raporu</a>
-                <a href="#how-it-works" class="hover:text-white transition-colors">Kullanım</a>
-                <a href="#faq" class="hover:text-white transition-colors">SSS</a>
-            </nav>
-
-            <div class="flex items-center gap-2.5">
-                <span class="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 bg-surface-850 border border-slate-700/70 px-3 py-1.5 rounded-md">
-                    <i class="fa-solid fa-coins text-sky-400"></i>
-                    <span>20 Ücretsiz Kredi</span>
-                </span>
-                <a href="https://cingoz.streamlit.app/" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-500 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
-                    <span>Uygulamaya Git</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                </a>
-            </div>
+          </div>
         </div>
-    </header>
+      </div>
+    </div>
+  </section>
 
-    <main>
-        <!-- GİRİŞ BÖLÜMÜ (ARKA PLAN GÖRSELLİ) -->
-        <section class="relative overflow-hidden py-16 sm:py-24 lg:py-28 border-b border-slate-800/80 bg-[#070d17]">
-            <!-- Arka Plan Görseli -->
-            <img src="hero_bg.jpeg"
-                 alt=""
-                 aria-hidden="true"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 lg:opacity-95 pointer-events-none select-none">
+  <!-- Kullanım Adımları -->
+  <section id="kullanim" class="py-12 sm:py-16 border-b border-slate-800/70 bg-slate-950/50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">3 Adımda Tamamlayın</span>
+        <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Cingöz Nasıl Kullanılır?</h2>
+      </div>
 
-            <!-- Mobil ve Orta Alan Okunabilirlik Katmanı -->
-            <div class="absolute inset-0 bg-gradient-to-b from-[#070d17]/90 via-[#070d17]/80 to-[#070d17]/95 lg:bg-gradient-to-r lg:from-[#070d17]/20 lg:via-[#070d17]/85 lg:to-[#070d17]/25 pointer-events-none"></div>
-
-            <!-- Canlı HTML İçerik -->
-            <div class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 text-center">
-                <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-3">
-                    Öğretmenler İçin Sınav Değerlendirme ve Raporlama
-                </p>
-
-                <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-snug mb-5">
-                    Yazılı Sınavları Okuma ve e-Okul Raporlama Sürecini Hızlandırın
-                </h1>
-
-                <p class="text-base sm:text-[17px] text-slate-200 leading-relaxed mb-8">
-                    Cingöz, sınav kağıtlarını yapay zekâ desteğiyle paralel olarak okur; kağıt üzerine kırmızı kalemle soru puanlarını ve değerlendirme notlarını işler; <code class="text-sky-300 text-sm">Puan_Listesi (e-okul)</code> ve <code class="text-sky-300 text-sm">Analitik_Rapor</code> sayfalarını içeren Excel çıktısı üretir.
-                </p>
-
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-9">
-                    <a href="https://cingoz.streamlit.app/" target="_blank" rel="noopener noreferrer"
-                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold text-sm sm:text-base px-6 py-3 rounded-md shadow-lg shadow-sky-950/50 transition-colors">
-                        <span>Ücretsiz 20 Kredi ile Dene</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
-                    <a href="#demo-preview"
-                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-850/90 hover:bg-surface-800 text-slate-100 font-medium text-sm sm:text-base px-5 py-3 rounded-md border border-slate-700/90 backdrop-blur-sm transition-colors">
-                        <span>Örnek Kağıdı İncele</span>
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-slate-700/70 text-xs sm:text-sm text-slate-200">
-                    <div class="flex items-center justify-center gap-2 py-1">
-                        <i class="fa-solid fa-check text-emerald-400"></i>
-                        <span>Kayıtta 20 Ücretsiz Sayfa Kredisi</span>
-                    </div>
-                    <div class="flex items-center justify-center gap-2 py-1">
-                        <i class="fa-solid fa-check text-emerald-400"></i>
-                        <span>e-Okul Uyumlu Puan Listesi</span>
-                    </div>
-                    <div class="flex items-center justify-center gap-2 py-1">
-                        <i class="fa-solid fa-check text-emerald-400"></i>
-                        <span>İşaretli Kağıt ve ZIP Arşivi</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ÖZELLİKLER -->
-        <section id="features" class="py-16 sm:py-20 bg-surface-900/50 border-b border-slate-800/70">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="max-w-2xl mb-12">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">Temel Yetenekler</p>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Sınav Okuma İş Akışına Uygun Araçlar</h2>
-                    <p class="mt-2.5 text-sm sm:text-base text-slate-400">
-                        Klasik optik ya da düz metin okuyucular yerine el yazısı, formül ve çok sayfalı yazılı sınav yapısına uygun çalışır.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <div class="bg-surface-850 border border-slate-800 hover:border-slate-700 rounded-lg p-5 transition-colors">
-                        <div class="w-9 h-9 rounded-md bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 text-sm mb-4">
-                            <i class="fa-solid fa-layer-group"></i>
-                        </div>
-                        <h3 class="text-base font-semibold text-white mb-2">10'lu Paralel Okuma</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Sınav görsellerini 10'lu gruplar halinde paralel işleyerek tek tek okumaya kıyasla çok daha kısa sürede puanlama ve analiz üretir.
-                        </p>
-                    </div>
-
-                    <div class="bg-surface-850 border border-slate-800 hover:border-slate-700 rounded-lg p-5 transition-colors">
-                        <div class="w-9 h-9 rounded-md bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 text-sm mb-4">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </div>
-                        <h3 class="text-base font-semibold text-white mb-2">Kırmızı Kalem İşaretleme ve ZIP</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Her soru için verilen puanı ve kısa değerlendirme notunu kağıt üzerine kırmızı kalemle işler; işaretlenmiş kağıtları ve yeniden adlandırılan dosyaları ZIP olarak sunar.
-                        </p>
-                    </div>
-
-                    <div class="bg-surface-850 border border-slate-800 hover:border-slate-700 rounded-lg p-5 transition-colors">
-                        <div class="w-9 h-9 rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-sm mb-4">
-                            <i class="fa-solid fa-table"></i>
-                        </div>
-                        <h3 class="text-base font-semibold text-white mb-2">Akıllı Excel Raporu</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Sınav analizinin bulunduğu <code class="text-emerald-300 text-xs">Analitik_Rapor</code> ve e-Okul not girişine uygun <code class="text-emerald-300 text-xs">Puan_Listesi (e-okul)</code> tablosunun yer aldığı Excel dosyası üretir.
-                        </p>
-                    </div>
-
-                    <div class="bg-surface-850 border border-slate-800 hover:border-slate-700 rounded-lg p-5 transition-colors">
-                        <div class="w-9 h-9 rounded-md bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-sm mb-4">
-                            <i class="fa-solid fa-file-lines"></i>
-                        </div>
-                        <h3 class="text-base font-semibold text-white mb-2">Çoklu Sayfa ve Öğrenci Birleştirme</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Birden fazla sayfalı sınavlarda her sayfada öğrenci Adı Soyadı, Sınıfı ve Numarası bulunduğu takdirde öğrenciye ait bütün sayfalar otomatik olarak eşleştirilip birleştirilir.
-                        </p>
-                    </div>
-
-                    <div class="bg-surface-850 border border-slate-800 hover:border-slate-700 rounded-lg p-5 transition-colors">
-                        <div class="w-9 h-9 rounded-md bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-sm mb-4">
-                            <i class="fa-solid fa-list-check"></i>
-                        </div>
-                        <h3 class="text-base font-semibold text-white mb-2">Cevap Anahtarı Hazırlama</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Soru kağıdı veya örnek çözümden soru yapısını ve puan dağılımını çıkararak okuma kriterlerini hızlıca oluşturmanıza yardımcı olur.
-                        </p>
-                    </div>
-
-                    <div class="bg-surface-850 border border-slate-800 hover:border-slate-700 rounded-lg p-5 transition-colors">
-                        <div class="w-9 h-9 rounded-md bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-sm mb-4">
-                            <i class="fa-solid fa-forward-step"></i>
-                        </div>
-                        <h3 class="text-base font-semibold text-white mb-2">Excel'den Kaldığın Yerden Devam Et</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Mevcut Excel raporunu yükleyerek sonradan sınava giren veya telafiye kalan öğrencilerin kağıtlarını aynı sınav listesine ekleyebilir, önceki kağıtlar için yeniden kredi harcamazsınız.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- GERÇEK İŞARETLİ SINAV KAĞIDI ÖRNEĞİ -->
-        <section id="demo-preview" class="py-16 sm:py-20 border-b border-slate-800/70">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6">
-                <div class="bg-surface-900 border border-slate-800 rounded-xl p-5 sm:p-7">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800">
-                        <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">Çıktı Örneği</p>
-                            <h2 class="text-xl sm:text-2xl font-bold text-white">İşaretlenmiş Sınav Kağıdı</h2>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                                10-Matematik sınav kağıdı üzerinde soru bazlı puanlama, çerçeve ve kırmızı kalem notları
-                            </p>
-                        </div>
-
-                        <a href="isaretli_sinav_ornegi.jpg" download="isaretli_sinav_ornegi.jpg"
-                           class="inline-flex items-center justify-center gap-2 bg-surface-850 hover:bg-surface-800 text-slate-100 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-md border border-slate-700 transition-colors shrink-0">
-                            <i class="fa-solid fa-download text-sky-400"></i>
-                            <span>İşaretli Kağıdı İndir (.jpg)</span>
-                        </a>
-                    </div>
-
-                    <div class="bg-surface-950/90 rounded-lg border border-slate-800 p-2 sm:p-4 flex justify-center">
-                        <img src="isaretli_sinav_ornegi.jpg"
-                             alt="Cingöz tarafından kırmızı kalemle işaretlenmiş 10-Matematik sınav kağıdı örneği"
-                             class="w-full max-w-2xl h-auto rounded-md border border-slate-800 brightness-110 contrast-105">
-                    </div>
-
-                    <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
-                        <span>Dosya: <code class="text-slate-300">isaretli_sinav_ornegi.jpg</code></span>
-                        <a href="https://cingoz.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 font-medium inline-flex items-center gap-1">
-                            <span>Uygulamada kendi kağıtlarınızı okutun</span>
-                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- AKILLI EXCEL RAPORU ÖN İZLEME VE İNDİRME -->
-        <section id="excel-demo" class="py-16 sm:py-20 bg-surface-900/50 border-b border-slate-800/70">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="max-w-3xl mb-10">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">Örnek Rapor Çıktısı</p>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Puan_Listesi (e-okul) ve Analitik_Rapor</h2>
-                    <p class="mt-2.5 text-sm sm:text-base text-slate-400">
-                        Aşağıdaki tablo ve indirilebilir <code class="text-slate-300 text-xs sm:text-sm">.xlsx</code> dosyası 10G sınıfı örnek sınav sonuçlarına ait birebir verileri içerir.
-                    </p>
-                </div>
-
-                <div class="bg-surface-900 border border-slate-800 rounded-xl overflow-hidden">
-                    <div class="bg-surface-850 px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-file-excel text-emerald-400 text-base"></i>
-                            <span class="text-xs sm:text-sm font-medium text-slate-200">10G_sinav_sonuclari_ornek.xlsx</span>
-                        </div>
-                        <a href="10G_sinav_sonuclari_ornek.xlsx" download="10G_sinav_sonuclari_ornek.xlsx"
-                           class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-md transition-colors">
-                            <i class="fa-solid fa-file-arrow-down"></i>
-                            <span>Örnek Excel Dosyasını İndir (.xlsx)</span>
-                        </a>
-                    </div>
-
-                    <div class="bg-surface-950 px-4 pt-2.5 flex gap-2 border-b border-slate-800 overflow-x-auto">
-                        <button id="tab-btn-puan" onclick="switchExcelTab('puan')"
-                                class="excel-tab-btn px-4 py-2 text-xs font-semibold rounded-t-md bg-surface-900 text-white border-t border-x border-slate-700/80 flex items-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-table-list text-emerald-400"></i>
-                            <span>Puan_Listesi (e-okul)</span>
-                        </button>
-                        <button id="tab-btn-analitik" onclick="switchExcelTab('analitik')"
-                                class="excel-tab-btn px-4 py-2 text-xs font-medium rounded-t-md bg-transparent text-slate-400 hover:text-slate-200 border-t border-x border-transparent flex items-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-chart-column text-sky-400"></i>
-                            <span>Analitik_Rapor</span>
-                        </button>
-                    </div>
-
-                    <div class="p-4 sm:p-5 bg-surface-900 overflow-x-auto">
-                        <!-- Sekme 1: Puan_Listesi (e-okul) -->
-                        <div id="excel-tab-puan" class="excel-tab-content">
-                            <p class="text-xs text-slate-400 mb-3">
-                                Çoklu sayfa eşleştirmesi yapılmış öğrenci puanları, soru ortalamaları ve yüzde başarı satırları:
-                            </p>
-                            <table class="w-full text-left border-collapse text-xs font-mono">
-                                <thead>
-                                    <tr class="bg-surface-850 text-slate-300">
-                                        <th class="p-2 border border-slate-800">Sınıf</th>
-                                        <th class="p-2 border border-slate-800 text-center">Okul No</th>
-                                        <th class="p-2 border border-slate-800">Ad Soyad</th>
-                                        <th class="p-2 border border-slate-800 text-center">Soru 1</th>
-                                        <th class="p-2 border border-slate-800 text-center">Soru 2</th>
-                                        <th class="p-2 border border-slate-800 text-center">Soru 3</th>
-                                        <th class="p-2 border border-slate-800 text-center">Soru 4</th>
-                                        <th class="p-2 border border-slate-800 text-center">Soru 5</th>
-                                        <th class="p-2 border border-slate-800 text-center">Soru 6</th>
-                                        <th class="p-2 border border-slate-800 text-center text-white">Toplam</th>
-                                        <th class="p-2 border border-slate-800">Birleştirilenler</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="text-slate-200">
-                                    <tr class="hover:bg-surface-850/60">
-                                        <td class="p-2 border border-slate-800">10G</td>
-                                        <td class="p-2 border border-slate-800 text-center">3</td>
-                                        <td class="p-2 border border-slate-800 font-sans font-medium">EREN GİDEN</td>
-                                        <td class="p-2 border border-slate-800 text-center">20</td>
-                                        <td class="p-2 border border-slate-800 text-center">8</td>
-                                        <td class="p-2 border border-slate-800 text-center">20</td>
-                                        <td class="p-2 border border-slate-800 text-center">6</td>
-                                        <td class="p-2 border border-slate-800 text-center">0</td>
-                                        <td class="p-2 border border-slate-800 text-center">8</td>
-                                        <td class="p-2 border border-slate-800 text-center font-semibold text-sky-300">62</td>
-                                        <td class="p-2 border border-slate-800 text-slate-400">EREN GİDEN (3), EREN GİDEN (3)</td>
-                                    </tr>
-                                    <tr class="hover:bg-surface-850/60">
-                                        <td class="p-2 border border-slate-800">10G</td>
-                                        <td class="p-2 border border-slate-800 text-center">353</td>
-                                        <td class="p-2 border border-slate-800 font-sans font-medium">İREM KARA</td>
-                                        <td class="p-2 border border-slate-800 text-center">10</td>
-                                        <td class="p-2 border border-slate-800 text-center">18</td>
-                                        <td class="p-2 border border-slate-800 text-center">5</td>
-                                        <td class="p-2 border border-slate-800 text-center">10</td>
-                                        <td class="p-2 border border-slate-800 text-center">2</td>
-                                        <td class="p-2 border border-slate-800 text-center">8</td>
-                                        <td class="p-2 border border-slate-800 text-center font-semibold text-sky-300">53</td>
-                                        <td class="p-2 border border-slate-800 text-slate-400">İREM KARA (353), İREM KARA (353)</td>
-                                    </tr>
-                                    <tr class="hover:bg-surface-850/60">
-                                        <td class="p-2 border border-slate-800">10G</td>
-                                        <td class="p-2 border border-slate-800 text-center">370</td>
-                                        <td class="p-2 border border-slate-800 font-sans font-medium">EMRE GÜNEŞ</td>
-                                        <td class="p-2 border border-slate-800 text-center">20</td>
-                                        <td class="p-2 border border-slate-800 text-center">10</td>
-                                        <td class="p-2 border border-slate-800 text-center">10</td>
-                                        <td class="p-2 border border-slate-800 text-center">20</td>
-                                        <td class="p-2 border border-slate-800 text-center">7</td>
-                                        <td class="p-2 border border-slate-800 text-center">10</td>
-                                        <td class="p-2 border border-slate-800 text-center font-semibold text-sky-300">77</td>
-                                        <td class="p-2 border border-slate-800 text-slate-400">EMRE GÜNEŞ (370), EMRE GÜNEŞ (370)</td>
-                                    </tr>
-                                    <tr class="bg-surface-850/80 text-slate-200 font-semibold">
-                                        <td class="p-2 border border-slate-800"></td>
-                                        <td class="p-2 border border-slate-800"></td>
-                                        <td class="p-2 border border-slate-800">ORTALAMA</td>
-                                        <td class="p-2 border border-slate-800 text-center">16.67</td>
-                                        <td class="p-2 border border-slate-800 text-center">12</td>
-                                        <td class="p-2 border border-slate-800 text-center">11.67</td>
-                                        <td class="p-2 border border-slate-800 text-center">12</td>
-                                        <td class="p-2 border border-slate-800 text-center">3</td>
-                                        <td class="p-2 border border-slate-800 text-center">8.67</td>
-                                        <td class="p-2 border border-slate-800 text-center text-sky-300">64</td>
-                                        <td class="p-2 border border-slate-800"></td>
-                                    </tr>
-                                    <tr class="bg-surface-850/50 text-amber-300 font-semibold">
-                                        <td class="p-2 border border-slate-800"></td>
-                                        <td class="p-2 border border-slate-800"></td>
-                                        <td class="p-2 border border-slate-800">YÜZDE BAŞARI</td>
-                                        <td class="p-2 border border-slate-800 text-center">83.3</td>
-                                        <td class="p-2 border border-slate-800 text-center">60</td>
-                                        <td class="p-2 border border-slate-800 text-center">58.3</td>
-                                        <td class="p-2 border border-slate-800 text-center">60</td>
-                                        <td class="p-2 border border-slate-800 text-center">30</td>
-                                        <td class="p-2 border border-slate-800 text-center">86.7</td>
-                                        <td class="p-2 border border-slate-800 text-center">64</td>
-                                        <td class="p-2 border border-slate-800"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <!-- Sekme 2: Analitik_Rapor -->
-                        <div id="excel-tab-analitik" class="excel-tab-content hidden">
-                            <p class="text-xs text-slate-400 mb-3">
-                                Cevap anahtarı ölçütleri, öğrenci cevap dökümleri ve soru bazlı değerlendirme gerekçeleri:
-                            </p>
-                            <table class="w-full text-left border-collapse text-xs font-sans align-top">
-                                <thead>
-                                    <tr class="bg-surface-850 text-slate-300 font-mono">
-                                        <th class="p-2 border border-slate-800">Sınıf</th>
-                                        <th class="p-2 border border-slate-800">Okul No</th>
-                                        <th class="p-2 border border-slate-800 min-w-[125px]">Ad Soyad</th>
-                                        <th class="p-2 border border-slate-800 min-w-[210px]">Soru 1 Öğrenci Cevabı</th>
-                                        <th class="p-2 border border-slate-800 min-w-[190px]">Soru 1 Değerlendirme</th>
-                                        <th class="p-2 border border-slate-800 min-w-[210px]">Soru 2 Öğrenci Cevabı</th>
-                                        <th class="p-2 border border-slate-800 min-w-[190px]">Soru 2 Değerlendirme</th>
-                                        <th class="p-2 border border-slate-800 min-w-[210px]">Soru 3 Öğrenci Cevabı</th>
-                                        <th class="p-2 border border-slate-800 min-w-[190px]">Soru 3 Değerlendirme</th>
-                                        <th class="p-2 border border-slate-800 min-w-[210px]">Soru 4 Öğrenci Cevabı</th>
-                                        <th class="p-2 border border-slate-800 min-w-[190px]">Soru 4 Değerlendirme</th>
-                                        <th class="p-2 border border-slate-800 min-w-[210px]">Soru 5 Öğrenci Cevabı</th>
-                                        <th class="p-2 border border-slate-800 min-w-[190px]">Soru 5 Değerlendirme</th>
-                                        <th class="p-2 border border-slate-800 min-w-[210px]">Soru 6 Öğrenci Cevabı</th>
-                                        <th class="p-2 border border-slate-800 min-w-[190px]">Soru 6 Değerlendirme</th>
-                                        <th class="p-2 border border-slate-800 text-center">Toplam Puan</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="text-slate-200">
-                                    <tr class="bg-surface-850/70 text-slate-200">
-                                        <td class="p-2 border border-slate-800 font-mono">-</td>
-                                        <td class="p-2 border border-slate-800 font-mono">-</td>
-                                        <td class="p-2 border border-slate-800 font-semibold text-sky-300">CEVAP ANAHTARI</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">f(50) = 52 × 50 + 150 (8P) = 2750 TL (2P)
-f⁻¹(x) = (x - 150) / 52 (10P)</td>
-                                        <td class="p-2 border border-slate-800">Tam Puan Ölçütü / Doğru Çözüm</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">7! / 3! (8P) = 840 (2P)
-M ve T sabit, ALAYA için: 5! / 3! (8P) = 20 (2P)</td>
-                                        <td class="p-2 border border-slate-800">Tam Puan Ölçütü / Doğru Çözüm</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">6! (8P) = 720 (2P)
-C(6, 2) (8P) = 15 (2P)</td>
-                                        <td class="p-2 border border-slate-800">Tam Puan Ölçütü / Doğru Çözüm</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">Depo = ((-3+3)/2, (2+10)/2) = (0, 6)
-Uzaklık² = 9 + 16 = 25 => Uzaklık = 5</td>
-                                        <td class="p-2 border border-slate-800">Tam Puan Ölçütü / Doğru Çözüm</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">Eğim = 2 / 10 = 1/5
-(0, 0) noktasından geçtiği için y = (1/5)x</td>
-                                        <td class="p-2 border border-slate-800">Tam Puan Ölçütü / Doğru Çözüm</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">Sayaç 2'şer artar (5P)
-1'den 99'a kadar tek sayıların toplamı hesaplanıyor (5P)</td>
-                                        <td class="p-2 border border-slate-800">Tam Puan Ölçütü / Doğru Çözüm</td>
-                                        <td class="p-2 border border-slate-800 font-mono font-semibold text-center text-sky-300">100</td>
-                                    </tr>
-                                    <tr class="hover:bg-surface-850/50">
-                                        <td class="p-2 border border-slate-800 font-mono">10G</td>
-                                        <td class="p-2 border border-slate-800 font-mono">3</td>
-                                        <td class="p-2 border border-slate-800 font-medium">EREN GİDEN</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) f(50) = 52.50+150 = 2600+150 = 2750
-b) y=52x+150, x=52y+150, (x-150)/52 = 52y/52, (x-150)/52 =</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">20 Puan
-a) 10 puan Tam doğru.
-b) 10 puan Tam doğru.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) 7! - 3!
-b) 5! / 3!</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">8 Puan
-a) 0 puan Yanlış işlem.
-b) 8 puan Formül doğru, sonuç hesaplanmamış.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) 6! = 6.5.4.3.2.1 = 720
-b) C(6,2) = 6!/((6-2)!.2!) = 30/2 = 15</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">20 Puan
-a) 10 puan Tam doğru.
-b) 10 puan Tam doğru.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) (3+3)/2, (10+2)/2, (0,6)
-b) 3 br</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">6 Puan
-a) 6 puan x koordinatında işaret hatası var, y koordinatı ve sonuç doğru.
-b) 0 puan İşlemsiz ve yanlış sonuç.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) 10 eğimi
-b) 2 = 10x + n</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">0 Puan
-a) 0 puan Yanlış cevap.
-b) 0 puan Yanlış denklem.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) 2 artmış
-b) 1'den başlayıp 2'şer sayı ekleyip 100 Büyük olan sayıların toplamını hesaplıyor</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">8 Puan
-a) 5 puan Tam doğru.
-b) 3 puan Artış doğru ancak üst sınır ifadesi hatalı.</td>
-                                        <td class="p-2 border border-slate-800 font-mono font-semibold text-center text-sky-300">62</td>
-                                    </tr>
-                                    <tr class="hover:bg-surface-850/50">
-                                        <td class="p-2 border border-slate-800 font-mono">10G</td>
-                                        <td class="p-2 border border-slate-800 font-mono">353</td>
-                                        <td class="p-2 border border-slate-800 font-medium">İREM KARA</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) f(50)=52.50+150=2750
-b) f(x)=52x+150=2750, 52x+2750=150</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">10 Puan
-a) 10 puan Tam doğru.
-b) 0 puan Ters fonksiyon yanlış kurulmuş.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) 7!/3! = 7.5.4.3!/3! = 140
-b) 5!/3! = 5.4.3!/3! = 20</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">18 Puan
-a) 8 puan Sonuçta 6 çarpanı unutulmuş.
-b) 10 puan Tam doğru.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) 6!/2! = 360
-b) C(8,4) = 8!/(4!4!) = 70</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">5 Puan
-a) 5 puan 6! doğru ancak gereksiz 2! bölümü var.
-b) 0 puan C(6,2) yerine C(8,4) hesaplanmış.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) (-3+3)/2 = 0, (2+10)/2 = 6, (0,6)
-b) (a-c)^2 + (b-d)^2, (-3-3)^2 + (2-10)^2, 36+64 = 100 br</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">10 Puan
-a) 10 puan Tam doğru.
-b) 0 puan Yanlış noktalar arası uzaklık karesi hesaplanmış.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) Tan = Karşı / Komşu
-b) y = mx + n, 2 = m.10 + n, x in önündeki katsayı eğimi verir, yani m harfi.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">2 Puan
-a) 1 puan Sadece formül yazılmış, değer bulunmamış.
-b) 1 puan Nokta yerine yazılmış ancak denklem kurulmamış.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) Sayaç 2şer 2şer artmıştır.
-b) toplam = 0 dan başlıyor, 1 den 100 e kadar 2şer artmış toplama i eklemiştir.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">8 Puan
-a) 5 puan Tam doğru.
-b) 3 puan Tek sayıların toplamı olduğu açıkça yazılmamış.</td>
-                                        <td class="p-2 border border-slate-800 font-mono font-semibold text-center text-sky-300">53</td>
-                                    </tr>
-                                    <tr class="hover:bg-surface-850/50">
-                                        <td class="p-2 border border-slate-800 font-mono">10G</td>
-                                        <td class="p-2 border border-slate-800 font-mono">370</td>
-                                        <td class="p-2 border border-slate-800 font-medium">EMRE GÜNEŞ</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) 52.50+150 = 2600+150 = 2750
-b) f^-1(x) = (x-150)/52</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">20 Puan
-a) 10 puan Tam doğru.
-b) 10 puan Tam doğru.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) 7.7.7.7.7.7.7 = 7^7
-b) 5!/3! = (5.4.3!)/3! = 20</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">10 Puan
-a) 0 puan Yanlış yöntem ve sonuç.
-b) 10 puan Tam doğru.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) 6! = 720
-b) 8!/(5!.4!) = 14</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">10 Puan
-a) 10 puan Tam doğru.
-b) 0 puan Yanlış kombinasyon hesabı.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) -3 -> 3 -> 6br=2k k=3, 2 -> 10 -> 2k=8 k=4, (0,6)
-b) sqrt((-3-0)^2+(2-6)^2), 3^2+4^2=5^2=5, 2 depoda=5</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">20 Puan
-a) 10 puan Tam doğru.
-b) 10 puan Tam doğru.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) 2/10 = 1/5
-b) y=mx+n, 2=(1/5).0+n, f(x)=(1/5)x+61/5</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">7 Puan
-a) 5 puan Tam doğru.
-b) 2 puan Eğim doğru yazılmış ancak n değeri yanlış hesaplanmış.</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">a) sayaç üstüne 2 ekleyerek artıyor 2şer
-b) 100 den küçük olan tek sayı toplamı yazdırıyor</td>
-                                        <td class="p-2 border border-slate-800 whitespace-pre-line">10 Puan
-a) 5 puan Tam doğru.
-b) 5 puan Tam doğru.</td>
-                                        <td class="p-2 border border-slate-800 font-mono font-semibold text-center text-sky-300">77</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- NASIL ÇALIŞIR -->
-        <section id="how-it-works" class="py-16 sm:py-20 border-b border-slate-800/70">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="max-w-2xl mb-12">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">Kullanım Adımları</p>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Üç Adımda Sınav Raporu Oluşturun</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div class="bg-surface-900 border border-slate-800 rounded-lg p-5">
-                        <span class="inline-block text-xs font-mono font-semibold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded mb-3">01</span>
-                        <h3 class="text-base font-semibold text-white mb-2">Cevap Anahtarı ve Kağıtları Yükleyin</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Cevap anahtarını ve öğrenci sınav görsellerini (JPG/PNG) uygulamaya yükleyin.
-                        </p>
-                    </div>
-
-                    <div class="bg-surface-900 border border-slate-800 rounded-lg p-5">
-                        <span class="inline-block text-xs font-mono font-semibold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded mb-3">02</span>
-                        <h3 class="text-base font-semibold text-white mb-2">10'lu Paralel Değerlendirme</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Sistem kağıtları 10'lu gruplar halinde okuyup puanlar, kırmızı kalem işaretlerini yerleştirir ve Excel tablosunu oluşturur.
-                        </p>
-                    </div>
-
-                    <div class="bg-surface-900 border border-slate-800 rounded-lg p-5">
-                        <span class="inline-block text-xs font-mono font-semibold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded mb-3">03</span>
-                        <h3 class="text-base font-semibold text-white mb-2">Excel ve ZIP Çıktısını İndirin</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            e-Okul uyumlu Excel dosyasını, işaretli sınav kağıtlarını ve öğrenci adlarıyla düzenlenmiş görselleri ZIP olarak indirin.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SIKÇA SORULAN SORULAR -->
-        <section id="faq" class="py-16 sm:py-20 bg-surface-900/50">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6">
-                <div class="mb-10">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">SSS</p>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Sıkça Sorulan Sorular</h2>
-                </div>
-
-                <div class="space-y-3">
-                    <div class="bg-surface-900 border border-slate-800 rounded-lg overflow-hidden">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full p-4 text-left text-sm sm:text-base font-medium text-white flex items-center justify-between gap-4 hover:bg-surface-850/60 transition-colors cursor-pointer">
-                            <span>e-Okul aktarımı nasıl yapılır?</span>
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
-                        </button>
-                        <div class="hidden px-4 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
-                            Excel çıktısındaki <code class="text-sky-300 text-xs">Puan_Listesi (e-okul)</code> sayfasında öğrenci bilgileri ve soru puanları yer alır; e-Okul not girişi sırasında doğrudan referans alarak hızlıca giriş yapabilirsiniz.
-                        </div>
-                    </div>
-
-                    <div class="bg-surface-900 border border-slate-800 rounded-lg overflow-hidden">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full p-4 text-left text-sm sm:text-base font-medium text-white flex items-center justify-between gap-4 hover:bg-surface-850/60 transition-colors cursor-pointer">
-                            <span>Farklı el yazılarını ve matematiksel çözümleri okuyabiliyor mu?</span>
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
-                        </button>
-                        <div class="hidden px-4 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
-                            Evet. Çok kipli görüntü modeli el yazısı çözümleri, işlem adımlarını ve şekil/grafik içeren yanıtları analiz ederek puanlama gerekçesiyle birlikte raporlar.
-                        </div>
-                    </div>
-
-                    <div class="bg-surface-900 border border-slate-800 rounded-lg overflow-hidden">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full p-4 text-left text-sm sm:text-base font-medium text-white flex items-center justify-between gap-4 hover:bg-surface-850/60 transition-colors cursor-pointer">
-                            <span>20 ücretsiz deneme kredisi ne işe yarar?</span>
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
-                        </button>
-                        <div class="hidden px-4 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
-                            Uygulamaya kaydolan öğretmenlere 20 sayfa okuma kredisi tanımlanır; gerçek sınav kağıtlarınızla kırmızı kalem çıktısını ve Excel raporunu test edebilirsiniz.
-                        </div>
-                    </div>
-
-                    <div class="bg-surface-900 border border-slate-800 rounded-lg overflow-hidden">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full p-4 text-left text-sm sm:text-base font-medium text-white flex items-center justify-between gap-4 hover:bg-surface-850/60 transition-colors cursor-pointer">
-                            <span>Sınava sonradan giren veya telafi sınavı olan öğrenci olursa ne yapmalıyım?</span>
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
-                        </button>
-                        <div class="hidden px-4 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
-                            <strong>"Excel'den Kaldığın Yerden Devam Et"</strong> özelliği ile daha önce oluşturduğunuz Excel dosyasını yükleyip yalnızca sonradan sınava giren öğrencilerin kağıtlarını okutabilirsiniz. Yeni kayıtlar mevcut listeye eklenir, sınıf ortalaması ve yüzde başarı güncellenir; önceden okunan kağıtlar için tekrar kredi düşmez.
-                        </div>
-                    </div>
-
-                    <div class="bg-surface-900 border border-slate-800 rounded-lg overflow-hidden">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full p-4 text-left text-sm sm:text-base font-medium text-white flex items-center justify-between gap-4 hover:bg-surface-850/60 transition-colors cursor-pointer">
-                            <span>Sınav kağıtları ve öğrenci verileri nasıl işlenir?</span>
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
-                        </button>
-                        <div class="hidden px-4 pb-4 text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
-                            Yüklenen dosyalar değerlendirme ve indirme çıktısı üretmek amacıyla işlenir; üçüncü taraflarla paylaşılmaz veya genel model eğitimine dahil edilmez.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ALT BİLGİ -->
-    <footer class="bg-surface-950 border-t border-slate-800/80 py-10 text-xs sm:text-sm text-slate-400">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5">
-                <span class="text-lg" aria-hidden="true">🧿</span>
-                <div>
-                    <span class="font-semibold text-white">Cingöz</span>
-                    <span class="text-slate-500 ml-2">Yazılı Sınav Okuma ve Raporlama</span>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
-                <a href="#features" class="hover:text-white transition-colors">Özellikler</a>
-                <a href="#demo-preview" class="hover:text-white transition-colors">Örnek Kağıt</a>
-                <a href="#excel-demo" class="hover:text-white transition-colors">Excel Raporu</a>
-                <a href="#faq" class="hover:text-white transition-colors">SSS</a>
-                <a href="https://cingoz.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 font-medium">
-                    Streamlit Uygulaması
-                </a>
-            </div>
-
-            <div class="text-xs text-slate-500 text-center md:text-right">
-                © 2026 Cingöz
-            </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-xl p-5">
+          <span class="inline-block text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded mb-2.5">Adım 1</span>
+          <h3 class="text-sm font-semibold text-white">Cevap Anahtarını Yükleyin</h3>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
+            Hazırladığınız cevap anahtarının fotoğrafını veya taramasını yükleyin; sistem soru puanlarını çıkarsın.
+          </p>
         </div>
-    </footer>
 
-    <script>
-        function switchExcelTab(tabName) {
-            document.querySelectorAll('.excel-tab-content').forEach(function (el) {
-                el.classList.add('hidden');
-            });
+        <div class="glass-card rounded-xl p-5">
+          <span class="inline-block text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded mb-2.5">Adım 2</span>
+          <h3 class="text-sm font-semibold text-white">Sınav Kağıtlarını Ekleyin</h3>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
+            Öğrenci kağıtlarının görsellerini toplu olarak seçip eşzamanlı hızlı okuma işlemini başlatın.
+          </p>
+        </div>
 
-            document.querySelectorAll('.excel-tab-btn').forEach(function (btn) {
-                btn.classList.remove('bg-surface-900', 'text-white', 'border-t', 'border-x', 'border-slate-700/80', 'font-semibold');
-                btn.classList.add('bg-transparent', 'text-slate-400', 'border-t', 'border-x', 'border-transparent', 'font-medium');
-            });
+        <div class="glass-card rounded-xl p-5">
+          <span class="inline-block text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded mb-2.5">Adım 3</span>
+          <h3 class="text-sm font-semibold text-white">PDF ve Excel Çıktısını Alın</h3>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
+            Kırmızı kalemle işaretlenmiş kağıtları ve e-Okul uyumlu Excel raporunu tek tıkla bilgisayarınıza indirin.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            const targetContent = document.getElementById('excel-tab-' + tabName);
-            if (targetContent) {
-                targetContent.classList.remove('hidden');
-            }
+  <!-- Sıkça Sorulan Sorular (SSS) -->
+  <section id="sss" class="py-12 sm:py-16 border-b border-slate-800/70">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Merak Edilenler</span>
+        <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Sıkça Sorulan Sorular</h2>
+      </div>
 
-            const activeBtn = document.getElementById('tab-btn-' + tabName);
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-transparent', 'text-slate-400', 'border-transparent', 'font-medium');
-                activeBtn.classList.add('bg-surface-900', 'text-white', 'border-slate-700/80', 'font-semibold');
-            }
-        }
+      <div class="space-y-3">
+        <details class="glass-card rounded-xl p-4 group" open>
+          <summary class="flex items-center justify-between cursor-pointer text-xs sm:text-sm font-semibold text-white list-none">
+            <span>Ücretsiz deneme kredisi nasıl tanımlanıyor?</span>
+            <span class="text-sky-400 text-base group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs text-slate-400 leading-relaxed">
+            Sisteme ilk kez kayıt olan her öğretmene <strong>20 ücretsiz okuma kredisi</strong> otomatik olarak tanımlanır. Böylece kendi sınıfınızın sınav kağıtlarıyla sistemi hemen test edebilirsiniz.
+          </p>
+        </details>
 
-        function toggleFaq(btn) {
-            const content = btn.nextElementSibling;
-            const icon = btn.querySelector('i');
-            if (!content) return;
+        <details class="glass-card rounded-xl p-4 group">
+          <summary class="flex items-center justify-between cursor-pointer text-xs sm:text-sm font-semibold text-white list-none">
+            <span>Hangi derslerin sınav kağıtları okunabilir?</span>
+            <span class="text-sky-400 text-base group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs text-slate-400 leading-relaxed">
+            Matematik, Fizik, Kimya, Biyoloji gibi işlem adımı içeren sayısal derslerin yanı sıra Edebiyat, Tarih, Coğrafya ve Din Kültürü gibi açık uçlu sözel sınav kağıtları da başarıyla değerlendirilir.
+          </p>
+        </details>
 
-            if (content.classList.contains('hidden')) {
-                content.classList.remove('hidden');
-                if (icon) icon.style.transform = 'rotate(180deg)';
-            } else {
-                content.classList.add('hidden');
-                if (icon) icon.style.transform = 'rotate(0deg)';
-            }
-        }
-    </script>
+        <details class="glass-card rounded-xl p-4 group">
+          <summary class="flex items-center justify-between cursor-pointer text-xs sm:text-sm font-semibold text-white list-none">
+            <span>Kağıtları tarayıcıyla mı taramam gerekiyor?</span>
+            <span class="text-sky-400 text-base group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs text-slate-400 leading-relaxed">
+            Hayır, cep telefonu kamerasıyla aydınlık bir ortamda çekilmiş net fotoğraflar (JPG, PNG, WEBP) doğrudan yüklenip okunabilir.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="py-8 bg-[#020817] text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="text-sky-400 font-bold">◉</span>
+        <span class="font-semibold text-slate-200">Cingöz</span>
+        <span class="text-slate-600">•</span>
+        <span>Yazılı Sınav Okuma ve Analiz Sistemi</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="mailto:cingozokuma@gmail.com" class="hover:text-sky-400 transition">
+          cingozokuma@gmail.com
+        </a>
+        <a href="https://cingoz.streamlit.app" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">
+          Cingöz Okuma Uygulaması
+        </a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>

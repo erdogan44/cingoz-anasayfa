@@ -15,10 +15,10 @@
                 extend: {
                     colors: {
                         surface: {
-                            950: '#090d16',
-                            900: '#0f1623',
-                            850: '#151e30',
-                            800: '#1c273d',
+                            950: '#070d17',
+                            900: '#0d1524',
+                            850: '#131d31',
+                            800: '#19263e',
                         },
                         accent: {
                             500: '#0ea5e9',
@@ -35,7 +35,7 @@
     </script>
     <style>
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #090d16; }
+        ::-webkit-scrollbar-track { background: #070d17; }
         ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
     </style>
@@ -74,9 +74,19 @@
     </header>
 
     <main>
-        <!-- GİRİŞ BÖLÜMÜ -->
-        <section class="py-14 sm:py-20 border-b border-slate-800/70">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <!-- GİRİŞ BÖLÜMÜ (ARKA PLAN GÖRSELLİ) -->
+        <section class="relative overflow-hidden py-16 sm:py-24 lg:py-28 border-b border-slate-800/80 bg-[#070d17]">
+            <!-- Arka Plan Görseli -->
+            <img src="hero_bg.jpg"
+                 alt=""
+                 aria-hidden="true"
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 lg:opacity-95 pointer-events-none select-none">
+
+            <!-- Mobil ve Orta Alan Okunabilirlik Katmanı -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#070d17]/90 via-[#070d17]/80 to-[#070d17]/95 lg:bg-gradient-to-r lg:from-[#070d17]/20 lg:via-[#070d17]/85 lg:to-[#070d17]/25 pointer-events-none"></div>
+
+            <!-- Canlı HTML İçerik -->
+            <div class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 text-center">
                 <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-3">
                     Öğretmenler İçin Sınav Değerlendirme ve Raporlama
                 </p>
@@ -85,23 +95,23 @@
                     Yazılı Sınavları Okuma ve e-Okul Raporlama Sürecini Hızlandırın
                 </h1>
 
-                <p class="text-base sm:text-[17px] text-slate-300 leading-relaxed max-w-2xl mx-auto mb-8">
+                <p class="text-base sm:text-[17px] text-slate-200 leading-relaxed mb-8">
                     Cingöz, sınav kağıtlarını yapay zekâ desteğiyle paralel olarak okur; kağıt üzerine kırmızı kalemle soru puanlarını ve değerlendirme notlarını işler; <code class="text-sky-300 text-sm">Puan_Listesi (e-okul)</code> ve <code class="text-sky-300 text-sm">Analitik_Rapor</code> sayfalarını içeren Excel çıktısı üretir.
                 </p>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-9">
                     <a href="https://cingoz.streamlit.app/" target="_blank" rel="noopener noreferrer"
-                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold text-sm sm:text-base px-6 py-3 rounded-md transition-colors">
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold text-sm sm:text-base px-6 py-3 rounded-md shadow-lg shadow-sky-950/50 transition-colors">
                         <span>Ücretsiz 20 Kredi ile Dene</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
                     <a href="#demo-preview"
-                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-850 hover:bg-surface-800 text-slate-200 font-medium text-sm sm:text-base px-5 py-3 rounded-md border border-slate-700/80 transition-colors">
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-850/90 hover:bg-surface-800 text-slate-100 font-medium text-sm sm:text-base px-5 py-3 rounded-md border border-slate-700/90 backdrop-blur-sm transition-colors">
                         <span>Örnek Kağıdı İncele</span>
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-slate-800/80 text-xs sm:text-sm text-slate-300">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-slate-700/70 text-xs sm:text-sm text-slate-200">
                     <div class="flex items-center justify-center gap-2 py-1">
                         <i class="fa-solid fa-check text-emerald-400"></i>
                         <span>Kayıtta 20 Ücretsiz Sayfa Kredisi</span>
@@ -545,9 +555,9 @@ b) 5 puan Tam doğru.</td>
 
                     <div class="bg-surface-900 border border-slate-800 rounded-lg p-5">
                         <span class="inline-block text-xs font-mono font-semibold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded mb-3">02</span>
-                        <h3 class="text-base font-semibold text-white mb-2">10'lu Paralel Değerlendirme İle Optimum Hız</h3>
+                        <h3 class="text-base font-semibold text-white mb-2">10'lu Paralel Değerlendirme</h3>
                         <p class="text-sm text-slate-400 leading-relaxed">
-                            Sistem kağıtları 10'lu gruplar halinde yoğunluğa bağlı olarak ortalama 10 saniyede okuyup puanlar, kırmızı kalem işaretlerini yerleştirir ve Excel tablosunu oluşturur.
+                            Sistem kağıtları 10'lu gruplar halinde okuyup puanlar, kırmızı kalem işaretlerini yerleştirir ve Excel tablosunu oluşturur.
                         </p>
                     </div>
 
@@ -642,7 +652,7 @@ b) 5 puan Tam doğru.</td>
                 <a href="#excel-demo" class="hover:text-white transition-colors">Excel Raporu</a>
                 <a href="#faq" class="hover:text-white transition-colors">SSS</a>
                 <a href="https://cingoz.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 font-medium">
-                    Cingöz Okuma Uygulaması
+                    Streamlit Uygulaması
                 </a>
             </div>
 
